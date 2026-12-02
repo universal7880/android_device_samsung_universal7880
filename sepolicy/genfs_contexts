@@ -1,3 +1,6 @@
+# Label Samsung SDFAT with the platform removable exFAT type used by vold.
+genfscon sdfat / u:object_r:exfat:s0
+
 # Per-process GPU memory statistics read by the legacy passthrough memtrack HAL.
 genfscon debugfs /mali/mem u:object_r:debugfs_mali:s0
 

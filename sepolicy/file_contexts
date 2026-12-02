@@ -1,3 +1,6 @@
+# Vendor mount configuration read by vold on generic system images.
+/vendor/etc/fstab\.samsungexynos7880         -- u:object_r:vendor_configs_file:s0
+
 # Device nodes and sockets
 
 # Mali GPU and secure memory used by graphics and DRM.
