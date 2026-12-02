@@ -24,6 +24,13 @@ on post-fs
     chown radio radio /mnt/efs/factory.prop
     chmod 0600 /mnt/efs/factory.prop
 
+    # Publish the aliases after EFS and the vendor mount directory are ready.
+    mkdir /mnt/vendor 0755 root root
+    symlink /mnt/efs /mnt/vendor/efs
+    symlink /mnt/vendor/efs/FactoryApp/serial_no /mnt/vendor/ril_serial
+    # Keep the RIL's final path component on EFS for lchown().
+    symlink /mnt/vendor/efs/imei /mnt/imei
+
     #For cpdebug partition
     wait /dev/block/platform/13540000.dwmmc0/by-name/EFS
     mkdir /mnt/efs/cpdebug
@@ -37,6 +44,3 @@ service cpboot-daemon /vendor/bin/cbd -d -tss310 -bm -mm -P platform/13540000.dw
     class main
     user root
     group radio cache inet misc audio sdcard_rw log sdcard_r shell system
-
-on property:ro.multisim.simslotcount=*
-   write /sys/module/modem_ctrl_ss310ap/parameters/ds_detect ${ro.multisim.simslotcount}

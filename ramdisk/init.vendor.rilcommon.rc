@@ -7,29 +7,40 @@
 # service can not be overwritten except SPRINT
 # Thus, rilcarrier is imported before common rc, like init.rilchip.rc
 
-on early-init
-    symlink /mnt/efs /mnt/vendor/efs
-    symlink /mnt/vendor/efs/FactoryApp/serial_no /mnt/vendor/ril_serial
-    # Keep the RIL's final path component on EFS for lchown().
-    symlink /mnt/vendor/efs/imei /mnt/imei
-
-on post-fs-data
-    mkdir /data/vendor/secradio 0770 radio radio
-
 on early-init && property:ro.boot.product.vendor.sku=kor
     setprop ro.multisim.simslotcount 1
     setprop ro.vendor.multisim.simslotcount 1
 
-# secril_config loads the factory slot count from EFS.
-on property:ro.multisim.simslotcount=2
-    enable ril-daemon1
+on post-fs-data
+    mkdir /data/vendor/secradio 0770 radio radio
+    restorecon /mnt/efs/factory.prop
+    exec_start secril_config
+    trigger universal7880-configure-sim
 
-# Apply the factory mode after loading persisted settings.
-on load_persist_props_action && property:ro.multisim.simslotcount=1
+# Some Samsung factory files only provide the legacy slot-count property.
+on universal7880-configure-sim && property:ro.vendor.multisim.simslotcount=
+    setprop ro.vendor.multisim.simslotcount ${ro.multisim.simslotcount:-1}
+
+on universal7880-configure-sim
+    trigger universal7880-start-radio
+
+on universal7880-start-radio && property:ro.multisim.simslotcount=
+    setprop ro.multisim.simslotcount ${ro.vendor.multisim.simslotcount}
+
+# Apply the factory mode before either daemon can be started by class main.
+on universal7880-start-radio && property:ro.vendor.multisim.simslotcount=1
+    write /sys/module/modem_ctrl_ss310ap/parameters/ds_detect 1
     setprop persist.radio.multisim.config ss
 
-on load_persist_props_action && property:ro.multisim.simslotcount=2
+on universal7880-start-radio && property:ro.vendor.multisim.simslotcount=2
+    write /sys/module/modem_ctrl_ss310ap/parameters/ds_detect 2
     setprop persist.radio.multisim.config dsds
+
+on universal7880-start-radio
+    enable ril-daemon
+
+on universal7880-start-radio && property:ro.vendor.multisim.simslotcount=2
+    enable ril-daemon1
 
 on property:vts.native_server.on=*
     setprop vendor.vts.native_server.on ${vts.native_server.on}
@@ -39,6 +50,3 @@ service secril_config /vendor/bin/secril_config_svc
     group radio
     oneshot
     disabled
-
-on post-fs-data
-    exec_start secril_config
