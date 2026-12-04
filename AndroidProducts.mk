@@ -18,3 +18,8 @@ PRODUCT_MAKEFILES := \
 
 COMMON_LUNCH_CHOICES := \
     lineage_universal7880-bp1a-userdebug
+
+ifneq ($(wildcard vendor/twrp/config/common.mk),)
+PRODUCT_MAKEFILES += $(LOCAL_DIR)/twrp_universal7880.mk
+COMMON_LUNCH_CHOICES += twrp_universal7880-bp2a-eng
+endif

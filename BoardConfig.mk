@@ -170,7 +170,10 @@ VENDOR_SECURITY_PATCH := 2021-10-01
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 
 # Recovery
-#RECOVERY_VARIANT := twrp
+ifeq ($(TARGET_PRODUCT),twrp_universal7880)
+RECOVERY_VARIANT := twrp
+TW_INCLUDE_FASTBOOTD := true
+endif
 BOARD_HAS_DOWNLOAD_MODE := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/ramdisk/fstab.samsungexynos7880
 
@@ -221,3 +224,7 @@ TARGET_OTA_ASSERT_DEVICE := universal7880,a5y17lte,a5y17ltexx,a5y17ltecan,a5y17l
 TARGET_SAMSUNG_AUDIO_RIL_CLIENT_LIBRARY := //vendor/samsung/universal7880:libsecril-client
 TARGET_SAMSUNG_AUDIO_HEADER_LIBRARY := //$(DEVICE_PATH):libaudio_headers_universal7880
 include hardware/samsung/audio/config.mk
+
+ifeq ($(TARGET_PRODUCT),twrp_universal7880)
+include vendor/twrp/config/BoardConfigTWRP.mk
+endif
