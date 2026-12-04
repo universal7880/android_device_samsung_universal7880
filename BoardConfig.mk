@@ -76,7 +76,7 @@ PRODUCT_FULL_TREBLE_OVERRIDE := true
 # Manifest
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-    vendor/lineage/config/device_framework_matrix.xml \
+    hardware/lineage/interfaces/compatibility_matrices/compatibility_matrix.lineage.xml \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \
     $(DEVICE_PATH)/fm/aidl/framework_compatibility_matrix.xml
 
