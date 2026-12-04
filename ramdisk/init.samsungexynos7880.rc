@@ -422,6 +422,13 @@ on fs
     write /sys/class/scsi_disk/0:0:0:0/cache_type "none"
     mount_all /vendor/etc/fstab.samsungexynos7880
 
+    # Keep Android state across reboots while retaining the recovery cache.
+    mkdir /cache/metadata 0755 root root
+    mount none /cache/metadata /metadata bind
+
+    # Hide the cache-side alias so the /cache restorecon cannot relabel the metadata files.
+    mount tmpfs tmpfs /cache/metadata nosuid nodev noexec mode=000,size=4k
+
     # Prepare touchkey calibration as soon as EFS has been mounted.
     chown root system /mnt/efs/FactoryApp/tkey_light_version
     chown root system /mnt/efs/FactoryApp/tkey_light_crc

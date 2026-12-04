@@ -102,6 +102,8 @@ endif
 
 # Keep the legacy path for Samsung blobs on the LineageOS system image.
 BOARD_ROOT_EXTRA_SYMLINKS += /mnt/efs:/efs
+# Mount point for Android metadata stored on CACHE.
+BOARD_ROOT_EXTRA_FOLDERS += metadata
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 
 # Retrofit dynamic partitions use the existing SYSTEM partition.

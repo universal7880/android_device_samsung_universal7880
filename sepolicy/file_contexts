@@ -1,3 +1,6 @@
+# Backing directory mounted at /metadata during boot.
+/cache/metadata -d u:object_r:metadata_file:s0
+
 # Vendor mount configuration read by vold on generic system images.
 /vendor/etc/fstab\.samsungexynos7880         -- u:object_r:vendor_configs_file:s0
 
