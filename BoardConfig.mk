@@ -139,6 +139,11 @@ WIFI_DRIVER_FW_PATH_AP := "ap"
 WIFI_DRIVER_FW_PATH_STA := "sta"
 WIFI_DRIVER_FW_PATH_P2P := "p2p"
 
+# Use the standard Wi-Fi HAL lifecycle for the built-in Qualcomm WLAN driver.
+WIFI_DRIVER_STATE_CTRL_PARAM := "/sys/module/wlan/parameters/driver_state"
+WIFI_DRIVER_STATE_ON := "on"
+WIFI_DRIVER_STATE_OFF := "off"
+
 # Allow Wi-Fi sharing and Wi-Fi Direct while connected as a station.
 WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}}, {{{STA}, 1}, {{P2P}, 1}}
 WPA_SUPPLICANT_VERSION := VER_0_8_X

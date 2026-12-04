@@ -12,3 +12,6 @@ allow hal_wifi_default self:capability sys_resource;
 
 # Publish the Broadcom driver and firmware versions.
 set_prop(hal_wifi_default, vendor_wlan_version_prop)
+
+# Start or stop the built-in WLAN driver when the AIDL service changes state.
+allow hal_wifi_default sysfs_universal7880_wifi_driver_state:file { getattr open write };
