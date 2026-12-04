@@ -19,7 +19,7 @@ DEVICE_PATH := device/samsung/universal7880
 BUILD_BROKEN_DUP_RULES := true
 
 # Include path
-TARGET_SPECIFIC_HEADER_PATH := $(DEVICE_PATH)/include
+$(call soong_config_set,samsungVars,target_specific_header_path,$(DEVICE_PATH)/include)
 
 # Init
 
