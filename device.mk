@@ -172,6 +172,10 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-service
 
 # Camera
+# Match the Samsung camera3 stream layout expected by the vendor HAL.
+$(call soong_config_set_bool,samsungCameraVars,needs_sec_reserved_field,true)
+$(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
+
 PRODUCT_PACKAGES += \
     libhwjpeg \
     libexynoscamera_shim \
@@ -181,7 +185,7 @@ PRODUCT_PACKAGES += \
     camera.exynos5 \
     libgui.vendor \
     libpower.vendor \
-    android.hardware.camera.provider@2.5-service
+    android.hardware.camera.provider-service.samsung
 
 # Keep the platform's 1 MiB camera metadata queue defaults.
 PRODUCT_VENDOR_PROPERTIES += \
