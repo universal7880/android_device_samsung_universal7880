@@ -272,7 +272,7 @@
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.universal7880 u:object_r:hal_fingerprint_compat_exec:s0
 
 # LiveDisplay and thermal services.
-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.1-service\.universal7880         u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.samsung-exynos         u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
 /vendor/bin/hw/android\.hardware\.thermal-service\.universal7880 u:object_r:hal_thermal_default_exec:s0
 
 # Widevine DRM service.
