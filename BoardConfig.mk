@@ -173,7 +173,7 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/ramdisk/fstab.samsungexynos7880
 
 # TWRP
 ifeq ($(RECOVERY_VARIANT),twrp)
-PRODUCT_COPY_FILES += $(DEVICE_PATH)/twrp/twrp.fstab:recovery/root/etc/twrp.fstab
+BOARD_RECOVERY_IMAGE_PREPARE += install -m 0644 $(DEVICE_PATH)/twrp/twrp.fstab $(TARGET_RECOVERY_ROOT_OUT)/system/etc/twrp.fstab;
 TW_THEME := portrait_hdpi
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel/brightness
 TW_MAX_BRIGHTNESS := 255
