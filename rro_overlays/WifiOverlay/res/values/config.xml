@@ -17,8 +17,11 @@
  */
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Advertise the dual-band radio to the Wi-Fi service for Soft AP. -->
+    <!-- The Qualcomm radio supports 2.4 and 5 GHz for Wi-Fi and Soft AP. -->
     <bool name="config_wifi5ghzSupport">true</bool>
+    <bool name="config_wifi6ghzSupport">false</bool>
+    <bool name="config_wifiSoftap5ghzSupported">true</bool>
+    <bool name="config_wifiSoftap6ghzSupported">false</bool>
 
     <!-- Indicates that AP mode MAC randomization is supported on this device -->
     <bool translatable="false" name="config_wifi_ap_mac_randomization_supported">false</bool>
