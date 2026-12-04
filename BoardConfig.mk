@@ -219,7 +219,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
 # Kernel config
+ifeq ($(TARGET_PRODUCT),twrp_universal7880)
+TARGET_KERNEL_CONFIG := ofox-universal7880.config
+else
 TARGET_KERNEL_CONFIG := lineage-universal7880_defconfig
+endif
 KERNEL_CONFIG_OVERRIDE += CONFIG_RD_XZ=y
 
 # OTA
@@ -233,5 +237,8 @@ include hardware/samsung/audio/config.mk
 ifeq ($(TARGET_PRODUCT),twrp_universal7880)
 # Use the Android 16 host compiler for kernel build utilities.
 TARGET_KERNEL_CLANG_VERSION := r547379
+
+# The recovery terminal advertises xterm-256color.
+BOARD_RECOVERY_IMAGE_PREPARE += if [ -d $(TARGET_RECOVERY_ROOT_OUT)/system/etc/terminfo ]; then find $(TARGET_RECOVERY_ROOT_OUT)/system/etc/terminfo -type f ! -path '*/x/xterm' ! -path '*/x/xterm-256color' -delete; fi;
 include vendor/twrp/config/BoardConfigTWRP.mk
 endif
