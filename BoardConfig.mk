@@ -201,6 +201,12 @@ BOARD_SECCOMP_POLICY += $(DEVICE_PATH)/seccomp
 $(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(DEVICE_PATH):libperfmgr-ext-universal7880)
 
 # SELinux
+ifeq ($(TARGET_PRODUCT),twrp_universal7880)
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/lineage/sepolicy/common/public
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    device/lineage/sepolicy/common/dynamic \
+    device/lineage/sepolicy/common/vendor
+endif
 BOARD_SEPOLICY_TEE_FLAVOR := mobicore
 include device/samsung_slsi/sepolicy/sepolicy.mk
 # Use the common MobiCore policy without pre-Treble init device/data access.
