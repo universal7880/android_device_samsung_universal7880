@@ -18,4 +18,8 @@ PRODUCT_PACKAGES += \
     fastbootd \
     init.recovery.samsungexynos7880.rc
 
-PRODUCT_HOST_PACKAGES += dtbhtoolExynos
+PRODUCT_SOONG_NAMESPACES += hardware/samsung
+
+PRODUCT_HOST_PACKAGES += \
+    dtbhtoolExynos \
+    samsung_pack_dtbh_bootimg
