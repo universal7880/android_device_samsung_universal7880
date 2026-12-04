@@ -232,5 +232,7 @@ TARGET_SAMSUNG_AUDIO_HEADER_LIBRARY := //$(DEVICE_PATH):libaudio_headers_univers
 include hardware/samsung/audio/config.mk
 
 ifeq ($(TARGET_PRODUCT),twrp_universal7880)
+# Use the Android 16 host compiler for kernel build utilities.
+TARGET_KERNEL_CLANG_VERSION := r547379
 include vendor/twrp/config/BoardConfigTWRP.mk
 endif
