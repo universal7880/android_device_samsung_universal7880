@@ -33,3 +33,6 @@ set_prop(vendor_init, vendor_ril_vts_status_prop)
 # Load the vendor camera metadata queue sizes from build.prop.
 set_prop(vendor_init, vendor_camera_request_fmq_prop)
 set_prop(vendor_init, vendor_camera_result_fmq_prop)
+
+# Assign the WLAN driver control to the Wi-Fi HAL user.
+allow vendor_init sysfs_universal7880_wifi_driver_state:file setattr;

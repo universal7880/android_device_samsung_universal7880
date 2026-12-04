@@ -21,6 +21,9 @@ type ril_telephony_efs_file, file_type;
 # Persistent Wi-Fi MAC address initialized by the Qualcomm WLAN driver.
 type wifi_mac_efs_file, file_type;
 
+# Start and stop the built-in Qualcomm WLAN driver.
+type sysfs_universal7880_wifi_driver_state, fs_type, sysfs_type;
+
 # Legacy DRM records and the separate per-device Widevine keybox.
 type drm_efs_file, file_type;
 type widevine_keybox_efs_file, file_type;

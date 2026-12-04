@@ -1,4 +1,8 @@
 on post-fs-data
+    # Let libwifi-hal manage the driver even if the first interface fails to start.
+    chown wifi wifi /sys/module/wlan/parameters/driver_state
+    setprop wlan.driver.status unloaded
+
     # for fwpath
     chown wifi wifi /sys/module/wlan/parameters/fwpath
     chmod 0644 /sys/module/wlan/parameters/fwpath

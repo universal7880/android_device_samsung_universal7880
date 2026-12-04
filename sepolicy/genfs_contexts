@@ -93,3 +93,6 @@ genfscon sysfs /devices/12c30000.mfc0/video9/name u:object_r:sysfs_video_codec:s
 
 # Board revision read by the modem boot daemon.
 genfscon sysfs /firmware/devicetree/base/model_info-system_rev -- u:object_r:sysfs_modem_board_revision:s0
+
+# Driver lifecycle control used by the AIDL Wi-Fi HAL.
+genfscon sysfs /module/wlan/parameters/driver_state -- u:object_r:sysfs_universal7880_wifi_driver_state:s0
