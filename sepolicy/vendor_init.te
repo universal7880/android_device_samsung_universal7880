@@ -1,5 +1,7 @@
+ifelse(universal7880_twrp, `true', `', `
 # Create the labeled /cache/metadata directory before binding it to /metadata.
 allow vendor_init cache_file:dir { search write add_name };
+')
 
 # Prepare and relabel the MobiCore vendor data directory during boot.
 allow vendor_init mobicore_vendor_data_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
