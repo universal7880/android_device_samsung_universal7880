@@ -12,9 +12,6 @@
 /dev/m2m1shot_scaler[0-9]*   u:object_r:video_device:s0
 /dev/media[0-3]*             u:object_r:camera_device:s0
 
-# NFC controller device nodes.
-/dev/sec-nfc                 u:object_r:nfc_device:s0
-
 # Bluetooth UART and radio power switch.
 /dev/ttySAC0                 u:object_r:bt_device:s0
 /dev/rfkill                  u:object_r:rfkill_device:s0
