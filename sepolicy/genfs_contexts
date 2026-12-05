@@ -96,3 +96,6 @@ genfscon sysfs /firmware/devicetree/base/model_info-system_rev -- u:object_r:sys
 
 # Driver lifecycle control used by the AIDL Wi-Fi HAL.
 genfscon sysfs /module/wlan/parameters/driver_state -- u:object_r:sysfs_universal7880_wifi_driver_state:s0
+
+# Recovery flashlight LED class device.
+genfscon sysfs /devices/virtual/leds/flashlight u:object_r:sysfs_leds:s0
