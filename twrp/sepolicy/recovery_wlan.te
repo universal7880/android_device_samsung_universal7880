@@ -1,0 +1,4 @@
+system_internal_prop(fox_wlan_prop)
+recovery_only(`
+    set_prop(recovery, fox_wlan_prop)
+')

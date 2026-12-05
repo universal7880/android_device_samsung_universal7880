@@ -1,0 +1,3 @@
+sys.fox.wlan.ready u:object_r:fox_wlan_prop:s0 exact bool
+sys.fox.wlan.up    u:object_r:fox_wlan_prop:s0 exact bool
+sys.fox.wlan.ip    u:object_r:fox_wlan_prop:s0 exact string

@@ -1,0 +1,16 @@
+#!/system/bin/sh
+
+set -eu
+
+# OrangeFox can unmount Vendor after partition discovery.
+if ! grep -q ' /vendor ' /proc/mounts; then
+    mount -t ext4 -o ro /dev/block/mapper/vendor /vendor
+fi
+
+test -r /vendor/firmware/qwlan30.bin
+test -r /vendor/etc/wifi/wpa_supplicant.conf
+printf '%s' /vendor/firmware > /sys/module/firmware_class/parameters/path
+if [ ! -d /sys/class/net/wlan0 ]; then
+    printf '%s' on > /sys/module/wlan/parameters/driver_state
+fi
+setprop sys.fox.wlan.ready 1
