@@ -1,8 +1,10 @@
+system_internal_prop(fox_crypto_prop)
 type recovery_keystore_tmp_file, file_type;
 
 recovery_only(`
 
     hal_client_domain(recovery, hal_gatekeeper)
+    set_prop(recovery, fox_crypto_prop)
     use_keystore(recovery)
     allow recovery { authorization_service keystore_maintenance_service }:service_manager find;
     allow recovery keystore:keystore2 add_auth;

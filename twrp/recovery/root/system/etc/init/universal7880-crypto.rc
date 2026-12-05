@@ -3,7 +3,6 @@ on early-init
     # before init launches Binder services, including their linker and config.
     restorecon_recursive --force /system
 
-# OrangeFox sets this after mounting the installed vendor and detecting FBE on /data.
 on property:ro.crypto.type=file
     mkdir /mnt/efs 0771 radio system
     mount ext4 /dev/block/platform/13540000.dwmmc0/by-name/EFS /mnt/efs nodev nosuid noexec
@@ -12,21 +11,26 @@ on property:ro.crypto.type=file
     chown radio system /mnt/efs
     mkdir /mnt/efs/TEE 0770 radio system
     restorecon_recursive /mnt/efs/TEE
-    mkdir /data/vendor/mcRegistry 0775 system system
-    restorecon /data/vendor/mcRegistry
     chown system system /dev/mobicore
     chmod 0700 /dev/mobicore
     chown radio system /dev/mobicore-user
     chmod 0666 /dev/mobicore-user
-    start recovery.mobicore
 
-on property:init.svc.recovery.mobicore=running
-    start recovery.gatekeeper
-    start recovery.keymaster
-
-on property:init.svc.recovery.keymaster=running
+# Recovery requests this after mounting Vendor and setting the System patch level.
+on property:sys.fox.crypto.active=true
     restorecon_recursive /tmp/misc/keystore
+    start recovery.mobicore
+    start recovery.keymaster
+    start recovery.gatekeeper
     start keystore2
+    setprop sys.fox.crypto.dispatched true
+
+on property:sys.fox.crypto.active=false
+    stop keystore2
+    stop recovery.gatekeeper
+    stop recovery.keymaster
+    stop recovery.mobicore
+    setprop sys.fox.crypto.dispatched false
 
 service recovery.mobicore /vendor/bin/mcDriverDaemon -p /data/vendor/mcRegistry -p /vendor/app/mcRegistry -r /vendor/app/mcRegistry/FFFFFFFF000000000000000000000001.drbin -r /vendor/app/mcRegistry/ffffffffd0000000000000000000000a.tlbin -r /vendor/app/mcRegistry/ffffffffd00000000000000000000016.tlbin -r /vendor/app/mcRegistry/ffffffffd0000000000000000000001c.tlbin -r /vendor/app/mcRegistry/ffffffffd00000000000000000000045.drbin
     user system
@@ -35,14 +39,12 @@ service recovery.mobicore /vendor/bin/mcDriverDaemon -p /data/vendor/mcRegistry 
     disabled
 
 service recovery.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service
-    interface aidl android.hardware.gatekeeper.IGatekeeper/default
     user system
     group system
     setenv LD_LIBRARY_PATH /system/lib64:/vendor/lib64
     disabled
 
 service recovery.keymaster /vendor/bin/hw/android.hardware.keymaster@3.0-service
-    interface android.hardware.keymaster@3.0::IKeymasterDevice default
     user nobody
     group drmrpc
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
