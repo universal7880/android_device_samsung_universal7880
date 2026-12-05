@@ -1,0 +1,2 @@
+/tmp/misc/keystore(/.*)? u:object_r:recovery_keystore_tmp_file:s0
+/system/bin/hwservicemanager u:object_r:hwservicemanager_exec:s0

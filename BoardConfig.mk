@@ -177,6 +177,13 @@ TW_INCLUDE_FASTBOOTD := true
 TW_FLASH_RETROFIT_LOGICAL_IMAGES := true
 TW_USE_LEGACY_BATTERY_SERVICES := true
 BOARD_SEPOLICY_M4DEFS += universal7880_twrp=true
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/twrp/sepolicy
+# vold uses recovery.fstab, while the GUI uses twrp.fstab.
+BOARD_RECOVERY_IMAGE_PREPARE += sed -i '/[[:space:]]\/data[[:space:]]/ { /fileencryption=/! s/$$/,fileencryption=aes-256-xts:aes-256-cts:v2/; }' $(TARGET_RECOVERY_ROOT_OUT)/system/etc/recovery.fstab;
+BOARD_RECOVERY_IMAGE_PREPARE += install -m 0644 $(DEVICE_PATH)/twrp/keystore2.rc $(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/keystore2.rc;
+BOARD_RECOVERY_IMAGE_PREPARE += sed -i '/^[[:space:]]*seclabel u:r:recovery:s0/d' $(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/servicemanager.rc $(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/hwservicemanager.rc;
+# libvintf loads framework fragments only when a base manifest exists.
+BOARD_RECOVERY_IMAGE_PREPARE += if [ ! -f $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest.xml ]; then install -Dm 0644 system/hwservicemanager/hwservicemanager_no_max.xml $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest.xml; elif ! grep -Fq '<name>android.hidl.manager</name>' $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest.xml; then install -Dm 0644 system/hwservicemanager/hwservicemanager_no_max.xml $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest/hwservicemanager.xml; fi;
 endif
 BOARD_HAS_DOWNLOAD_MODE := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/ramdisk/fstab.samsungexynos7880
