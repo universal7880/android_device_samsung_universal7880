@@ -17,7 +17,8 @@ PRODUCT_BUILD_SUPER_PARTITION := false
 
 PRODUCT_PACKAGES += \
     fastbootd \
-    init.recovery.samsungexynos7880.rc
+    init.recovery.samsungexynos7880.rc \
+    universal7880_recovery_health
 
 PRODUCT_SOONG_NAMESPACES += hardware/samsung
 

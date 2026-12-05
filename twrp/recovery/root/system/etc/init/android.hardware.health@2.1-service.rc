@@ -1,0 +1,17 @@
+# OrangeFox sets this mode property after preparing the dynamic partitions for fastbootd.
+on property:ro.orangefox.fastbootd=1 && property:sys.usb.config=fastboot && property:hwservicemanager.ready=true
+    start health-hal-2-1
+
+on property:sys.usb.config=none
+    stop health-hal-2-1
+
+on property:init.svc.fastbootd=stopped
+    stop health-hal-2-1
+
+# Start explicitly in fastbootd so HIDL clients cannot start the service in recovery.
+service health-hal-2-1 /system/bin/universal7880_recovery_health
+    disabled
+    setenv LD_LIBRARY_PATH /system/lib64
+    user root
+    group root
+    seclabel u:r:recovery:s0
