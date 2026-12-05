@@ -1,0 +1,16 @@
+type recovery_keystore_tmp_file, file_type;
+
+recovery_only(`
+
+    hal_client_domain(recovery, hal_gatekeeper)
+    use_keystore(recovery)
+    allow recovery { authorization_service keystore_maintenance_service }:service_manager find;
+    allow recovery keystore:keystore2 add_auth;
+    allow recovery locksettings_key:keystore2_key { get_info use req_forced_op };
+    allow recovery vold_key:keystore2_key { get_info manage_blob req_forced_op use };
+
+    allow { recovery keystore } recovery_keystore_tmp_file:dir create_dir_perms;
+    allow { recovery keystore } recovery_keystore_tmp_file:file create_file_perms;
+    allow init recovery_keystore_tmp_file:dir relabelto;
+    allow init recovery_keystore_tmp_file:file relabelto;
+')
