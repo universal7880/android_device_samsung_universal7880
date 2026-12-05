@@ -187,6 +187,8 @@ BOARD_RECOVERY_IMAGE_PREPARE += install -m 0644 $(DEVICE_PATH)/twrp/keystore2.rc
 BOARD_RECOVERY_IMAGE_PREPARE += sed -i '/^[[:space:]]*seclabel u:r:recovery:s0/d' $(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/servicemanager.rc $(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/hwservicemanager.rc;
 # libvintf loads framework fragments only when a base manifest exists.
 BOARD_RECOVERY_IMAGE_PREPARE += if [ ! -f $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest.xml ]; then install -Dm 0644 system/hwservicemanager/hwservicemanager_no_max.xml $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest.xml; elif ! grep -Fq '<name>android.hidl.manager</name>' $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest.xml; then install -Dm 0644 system/hwservicemanager/hwservicemanager_no_max.xml $(TARGET_RECOVERY_ROOT_OUT)/system/etc/vintf/manifest/hwservicemanager.xml; fi;
+# Only the recovery Health service is used in this image.
+BOARD_RECOVERY_IMAGE_PREPARE += rm -f $(TARGET_RECOVERY_ROOT_OUT)/system/bin/android.hardware.health@2.1-service $(TARGET_RECOVERY_ROOT_OUT)/vendor/etc/vintf/manifest/android.hardware.health@2.1.xml;
 endif
 BOARD_HAS_DOWNLOAD_MODE := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/ramdisk/fstab.samsungexynos7880
