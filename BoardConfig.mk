@@ -97,7 +97,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 
 # Leave space and let mke2fs allocate inodes for recovery-installed add-ons such as GApps.
 ifeq (,$(filter true,$(WITHOUT_RESERVED_SIZE) $(WITH_GMS)))
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 2000000000
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 1800000000
 BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
 endif
 
