@@ -24,6 +24,12 @@ on init
     write /proc/sys/vm/page-cluster 0
 
 on post-fs-data
+    # Lineage charging control and Samsung AFC.
+    chown system system /sys/class/power_supply/battery/batt_slate_mode
+    chmod 0660 /sys/class/power_supply/battery/batt_slate_mode
+    chown system system /sys/class/sec/switch/afc_disable
+    chmod 0660 /sys/class/sec/switch/afc_disable
+
 # Log data folder
     # mkdir /data/log 0771 radio system
 

@@ -34,3 +34,6 @@ set_prop(vendor_init, vendor_camera_result_fmq_prop)
 
 # Assign the WLAN driver control to the Wi-Fi HAL user.
 allow vendor_init sysfs_universal7880_wifi_driver_state:file setattr;
+
+# Assign charging controls to the Lineage health HAL user.
+allow vendor_init { sysfs_universal7880_charging_control sysfs_sec_switch_writable }:file setattr;
