@@ -1,5 +1,6 @@
 cc_library_shared {
     name: "camera.exynos5",
+    defaults: ["//hardware/samsung:samsung_camera3_defaults"],
     vendor: true,
     relative_install_path: "hw",
 
@@ -38,5 +39,6 @@ cc_library_shared {
 
     header_libs: [
         "libnativebase_headers",
+        "//hardware/samsung:libhardware_headers.camera3_samsung",
     ],
 }
