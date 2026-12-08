@@ -101,3 +101,4 @@ genfscon sysfs /module/wlan/parameters/driver_state -- u:object_r:sysfs_universa
 genfscon sysfs /devices/virtual/leds/flashlight u:object_r:sysfs_leds:s0
 
 genfscon sysfs /devices/battery/power_supply/battery/batt_slate_mode -- u:object_r:sysfs_universal7880_charging_control:s0
+genfscon sysfs /devices/battery/power_supply/battery/battery_charging_enabled -- u:object_r:sysfs_universal7880_charging_control:s0

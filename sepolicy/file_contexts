@@ -276,3 +276,4 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.drm-service\.widevine u:object_r:hal_drm_widevine_exec:s0
 
 /sys/devices/battery/power_supply/battery/batt_slate_mode -- u:object_r:sysfs_universal7880_charging_control:s0
+/sys/devices/battery/power_supply/battery/battery_charging_enabled -- u:object_r:sysfs_universal7880_charging_control:s0
