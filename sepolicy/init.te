@@ -46,3 +46,8 @@ allow init sysfs_universal7880_discard_max_bytes:file { open write };
 
 # Label the physical backing device for retrofit dynamic partitions.
 allow init super_block_device:blk_file relabelto;
+
+# Allow init to enable double-tap-to-wake in TWRP recovery.
+recovery_only(`
+    allow init sysfs_touchscreen_writable:file { open write };
+')

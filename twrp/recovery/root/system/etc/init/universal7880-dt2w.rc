@@ -1,0 +1,3 @@
+# Enable native double-tap-to-wake in TWRP recovery.
+on boot
+    write /sys/class/sec/tsp/dt2w_enable 1
