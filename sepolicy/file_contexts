@@ -80,6 +80,7 @@
 # Physical device for retrofit dynamic partitions, cache and userdata.
 /dev/block/mmcblk0p19        u:object_r:super_block_device:s0
 /dev/block/mmcblk0p20        u:object_r:cache_block_device:s0
+/dev/block/mmcblk0p21        u:object_r:metadata_block_device:s0
 /dev/block/mmcblk0p25        u:object_r:userdata_block_device:s0
 
 # EFS mount and data

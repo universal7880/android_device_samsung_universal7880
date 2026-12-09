@@ -3,6 +3,11 @@ import /vendor/etc/init/hw/init.baseband.rc
 import /vendor/etc/init/hw/init.samsung.rc
 
 on early-init
+    # Normalize permissions on the repurposed HIDDEN partition.
+    restorecon /metadata
+    chown root root /metadata
+    chmod 0755 /metadata
+
     mount debugfs /sys/kernel/debug /sys/kernel/debug
 
 on init

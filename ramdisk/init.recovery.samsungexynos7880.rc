@@ -6,3 +6,4 @@ on fs
     symlink /dev/block/platform/13540000.dwmmc0/by-name/RECOVERY /dev/block/by-name/recovery
     symlink /dev/block/platform/13540000.dwmmc0/by-name/USERDATA /dev/block/by-name/userdata
     symlink /dev/block/platform/13540000.dwmmc0/by-name/CACHE /dev/block/by-name/cache
+    symlink /dev/block/platform/13540000.dwmmc0/by-name/HIDDEN /dev/block/by-name/metadata

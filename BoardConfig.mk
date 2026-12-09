@@ -260,3 +260,6 @@ TARGET_KERNEL_CLANG_VERSION := r547379
 BOARD_RECOVERY_IMAGE_PREPARE += if [ -d $(TARGET_RECOVERY_ROOT_OUT)/system/etc/terminfo ]; then find $(TARGET_RECOVERY_ROOT_OUT)/system/etc/terminfo -type f ! -path '*/x/xterm' ! -path '*/x/xterm-256color' -delete; fi;
 include vendor/twrp/config/BoardConfigTWRP.mk
 endif
+
+# Metadata partition
+BOARD_ROOT_EXTRA_FOLDERS += metadata
