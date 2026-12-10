@@ -472,6 +472,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=mali \
     ro.opengles.version=196610 \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3 \
+    ro.surface_flinger.supports_background_blur=0 \
     debug.sf.treat_170m_as_sRGB=1 \
     debug.sf.predict_hwc_composition_strategy=0 \
     ro.zygote.disable_gl_preload=1
