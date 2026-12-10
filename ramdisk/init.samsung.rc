@@ -199,9 +199,6 @@ on post-fs-data
     mkdir /data/DownFilters/Res   0775 system system
     mkdir /data/DownFilters/Tex   0775 system system
 
-    # Open Theme
-    mkdir /data/overlays 0755 system system
-
     # NFC: create /mnt/efs/sec_efs/nfc and /mnt/efs/nfc for nv storage
     mkdir /mnt/efs/sec_efs/nfc 0700 nfc nfc
     mkdir /mnt/efs/nfc 0700 nfc nfc
