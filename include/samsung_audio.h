@@ -36,6 +36,7 @@
 #define SOUND_FM_VENDOR_CAPTURE
 
 /* Voice calls */
+#define SOUND_CALL_RECORDING
 #define SOUND_PLAYBACK_VOICE_DEVICE 2
 #define SOUND_CAPTURE_VOICE_DEVICE 2
 /* The proprietary RIL client takes an extra-volume mode in SetCallAudioPath. */
