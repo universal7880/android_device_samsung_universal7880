@@ -264,10 +264,9 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service\.universal7880                 u:object_r:hal_audio_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.bluetooth-service\.universal7880 u:object_r:hal_bluetooth_default_exec:s0
 
-# GNSS, FM radio and fingerprint compatibility services.
+# GNSS and FM radio services.
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gnss@1\.0-service\.universal7880  u:object_r:hal_gnss_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.hardware\.fmradio-service\.si47xx    u:object_r:hal_fmradio_default_exec:s0
-/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.universal7880 u:object_r:hal_fingerprint_compat_exec:s0
 
 # LiveDisplay and thermal services.
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.samsung-exynos         u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
