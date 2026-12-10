@@ -34,7 +34,7 @@ app_domain(fmradio_app)
 hal_client_domain(fmradio_app, hal_fmradio)
 
 # Framework services used by activities, MediaSession and AudioTrack.
-allow fmradio_app { app_api_service audioserver_service }:service_manager find;
+allow fmradio_app { app_api_service audioserver_service mediametrics_service }:service_manager find;
 # Binder validates the tuner client's session token when linking its death recipient.
 allow hal_fmradio_default fmradio_app:binder call;
 
