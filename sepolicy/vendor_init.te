@@ -36,4 +36,4 @@ set_prop(vendor_init, vendor_camera_result_fmq_prop)
 allow vendor_init sysfs_universal7880_wifi_driver_state:file setattr;
 
 # Assign charging controls to the Lineage health HAL user.
-allow vendor_init { sysfs_universal7880_charging_control sysfs_sec_switch_writable }:file setattr;
+allow vendor_init { sysfs_battery_writable sysfs_sec_switch_writable }:file setattr;
