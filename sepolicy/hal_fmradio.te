@@ -31,6 +31,7 @@ allow hal_audio_default hal_fmradio_default:fifo_file write;
 # Give the vendor FM app its own domain and access to the FM AIDL HAL.
 type fmradio_app, domain;
 app_domain(fmradio_app)
+net_domain(fmradio_app)
 hal_client_domain(fmradio_app, hal_fmradio)
 
 # Framework services used by activities, MediaSession and AudioTrack.
