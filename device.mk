@@ -56,8 +56,8 @@ PRODUCT_HOST_PACKAGES += \
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
-# The non-A/B OTA initializes the single physical SYSTEM from super_empty.
-PRODUCT_BUILD_SUPER_PARTITION := false
+# Package super_empty so the non-A/B OTA can initialize SYSTEM on stock firmware.
+PRODUCT_BUILD_SUPER_PARTITION := true
 
 PRODUCT_PACKAGES += fastbootd
 
