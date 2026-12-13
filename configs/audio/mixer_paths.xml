@@ -162,42 +162,34 @@
 	</path>
 
 	<path name="dev-main-mic">
-		<ctl name="DMICL Mux" value="Off" />
 		<ctl name="ADCL Mixer MIC1L Switch" value="1" />
 		<ctl name="ADCL Mixer MIC2L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC3L Switch" value="0" />
 		<ctl name="ADCL Mixer LINELL Switch" value="0" />
 		<ctl name="ADCL Mixer LINERL Switch" value="0" />
-		<ctl name="DMICR Mux" value="Off" />
 		<ctl name="ADCR Mixer MIC1R Switch" value="1" />
 		<ctl name="ADCR Mixer MIC2R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC3R Switch" value="0" />
 		<ctl name="ADCR Mixer LINELR Switch" value="0" />
 		<ctl name="ADCR Mixer LINERR Switch" value="0" />
-		<ctl name="DMIC1 DMIC1 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="1" />
-		<ctl name="DMIC2 DMIC2 On" value="0" />
 		<ctl name="MIC2 MIC2 On" value="0" />
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="LINEIN LINEIN On" value="0" />
 	</path>
 
 	<path name="dev-2nd-mic">
-		<ctl name="DMICL Mux" value="Off" />
 		<ctl name="ADCL Mixer MIC1L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC2L Switch" value="1" />
 		<ctl name="ADCL Mixer MIC3L Switch" value="0" />
 		<ctl name="ADCL Mixer LINELL Switch" value="0" />
 		<ctl name="ADCL Mixer LINERL Switch" value="0" />
-		<ctl name="DMICR Mux" value="Off" />
 		<ctl name="ADCR Mixer MIC1R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC2R Switch" value="1" />
 		<ctl name="ADCR Mixer MIC3R Switch" value="0" />
 		<ctl name="ADCR Mixer LINELR Switch" value="0" />
 		<ctl name="ADCR Mixer LINERR Switch" value="0" />
-		<ctl name="DMIC1 DMIC1 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="0" />
-		<ctl name="DMIC2 DMIC2 On" value="0" />
 		<ctl name="MIC2 MIC2 On" value="1" />
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="LINEIN LINEIN On" value="0" />
@@ -205,21 +197,17 @@
 
 	<!-- L ch: main-mic / R ch: 2nd-mic -->
 	<path name="dev-dual-mic">
-		<ctl name="DMICL Mux" value="Off" />
 		<ctl name="ADCL Mixer MIC1L Switch" value="1" />
 		<ctl name="ADCL Mixer MIC2L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC3L Switch" value="0" />
 		<ctl name="ADCL Mixer LINELL Switch" value="0" />
 		<ctl name="ADCL Mixer LINERL Switch" value="0" />
-		<ctl name="DMICR Mux" value="Off" />
 		<ctl name="ADCR Mixer MIC1R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC2R Switch" value="1" />
 		<ctl name="ADCR Mixer MIC3R Switch" value="0" />
 		<ctl name="ADCR Mixer LINELR Switch" value="0" />
 		<ctl name="ADCR Mixer LINERR Switch" value="0" />
-		<ctl name="DMIC1 DMIC1 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="1" />
-		<ctl name="DMIC2 DMIC2 On" value="0" />
 		<ctl name="MIC2 MIC2 On" value="1" />
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="LINEIN LINEIN On" value="0" />
@@ -227,63 +215,51 @@
 
 	<!-- L ch: 2nd-mic / R ch: main-mic -->
 	<path name="dev-dual-invert-mic">
-		<ctl name="DMICL Mux" value="Off" />
 		<ctl name="ADCL Mixer MIC1L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC2L Switch" value="1" />
 		<ctl name="ADCL Mixer MIC3L Switch" value="0" />
 		<ctl name="ADCL Mixer LINELL Switch" value="0" />
 		<ctl name="ADCL Mixer LINERL Switch" value="0" />
-		<ctl name="DMICR Mux" value="Off" />
 		<ctl name="ADCR Mixer MIC1R Switch" value="1" />
 		<ctl name="ADCR Mixer MIC2R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC3R Switch" value="0" />
 		<ctl name="ADCR Mixer LINELR Switch" value="0" />
 		<ctl name="ADCR Mixer LINERR Switch" value="0" />
-		<ctl name="DMIC1 DMIC1 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="1" />
-		<ctl name="DMIC2 DMIC2 On" value="0" />
 		<ctl name="MIC2 MIC2 On" value="1" />
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="LINEIN LINEIN On" value="0" />
 	</path>
 
 	<path name="dev-headset-mic">
-		<ctl name="DMICL Mux" value="Off" />
 		<ctl name="ADCL Mixer MIC1L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC2L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC3L Switch" value="1" />
 		<ctl name="ADCL Mixer LINELL Switch" value="0" />
 		<ctl name="ADCL Mixer LINERL Switch" value="0" />
-		<ctl name="DMICR Mux" value="Off" />
 		<ctl name="ADCR Mixer MIC1R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC2R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC3R Switch" value="1" />
 		<ctl name="ADCR Mixer LINELR Switch" value="0" />
 		<ctl name="ADCR Mixer LINERR Switch" value="0" />
-		<ctl name="DMIC1 DMIC1 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="0" />
-		<ctl name="DMIC2 DMIC2 On" value="0" />
 		<ctl name="MIC2 MIC2 On" value="0" />
 		<ctl name="MIC3 MIC3 On" value="1" />
 		<ctl name="LINEIN LINEIN On" value="0" />
 	</path>
 
 	<path name="dev-codec-in-disable">
-		<ctl name="DMICL Mux" value="Off" />
 		<ctl name="ADCL Mixer MIC1L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC2L Switch" value="0" />
 		<ctl name="ADCL Mixer MIC3L Switch" value="0" />
 		<ctl name="ADCL Mixer LINELL Switch" value="0" />
 		<ctl name="ADCL Mixer LINERL Switch" value="0" />
-		<ctl name="DMICR Mux" value="Off" />
 		<ctl name="ADCR Mixer MIC1R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC2R Switch" value="0" />
 		<ctl name="ADCR Mixer MIC3R Switch" value="0" />
 		<ctl name="ADCR Mixer LINELR Switch" value="0" />
 		<ctl name="ADCR Mixer LINERR Switch" value="0" />
-		<ctl name="DMIC1 DMIC1 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="0" />
-		<ctl name="DMIC2 DMIC2 On" value="0" />
 		<ctl name="MIC2 MIC2 On" value="0" />
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="LINEIN LINEIN On" value="0" />
