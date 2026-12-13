@@ -29,3 +29,6 @@ vendor.vts.native_server.on    u:object_r:vendor_ril_vts_status_prop:s0 exact bo
 # Camera metadata queue sizes in bytes.
 ro.vendor.camera.req.fmq.size u:object_r:vendor_camera_request_fmq_prop:s0 exact int
 ro.vendor.camera.res.fmq.size u:object_r:vendor_camera_result_fmq_prop:s0 exact int
+
+# Battery Saver state.
+vendor.universal7880.low_power u:object_r:vendor_universal7880_power_prop:s0 exact bool

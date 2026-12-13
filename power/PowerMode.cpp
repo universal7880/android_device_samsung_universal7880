@@ -11,11 +11,13 @@
 #include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
+#include <android-base/unique_fd.h>
 
-#include <algorithm>
 #include <array>
 #include <chrono>
 #include <condition_variable>
+#include <cstdint>
+#include <fcntl.h>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -55,12 +57,14 @@ bool writeProperty(const std::string& name, const std::string& value) {
     return true;
 }
 
-struct CpuLimit {
-    const std::string path;
-    const std::string property;
-    int saved = 0;
-    int applied = 0;
-};
+constexpr int32_t kLowPowerMaxFreq = 1352000;
+
+constexpr std::array<const char*, 2> kCpuMaxQosPaths{{
+    "/dev/cluster0_freq_max",
+    "/dev/cluster1_freq_max",
+}};
+
+constexpr char kLowPowerProp[] = "vendor.universal7880.low_power";
 
 struct Input {
     const std::string path;
@@ -75,15 +79,8 @@ class PowerMode {
         for (auto& input : mInputs) {
             input.disabled = ::android::base::GetBoolProperty(input.property, false);
         }
-        for (auto& cpu : mCpuLimits) {
-            const auto values =
-                ::android::base::Split(::android::base::GetProperty(cpu.property, ""), ":");
-            int saved, applied;
-            if (values.size() == 2 && ::android::base::ParseInt(values[0], &saved) &&
-                ::android::base::ParseInt(values[1], &applied) && saved > applied && applied > 0) {
-                cpu.saved = saved;
-                cpu.applied = applied;
-            }
+        if (::android::base::GetBoolProperty(kLowPowerProp, false)) {
+            setLowPower(true);
         }
         mWorker = std::thread(&PowerMode::run, this);
     }
@@ -118,52 +115,39 @@ class PowerMode {
 
     void setLowPower(bool enabled) {
         std::lock_guard lock(mLock);
-        for (auto& cpu : mCpuLimits) {
-            const auto maxPath = cpu.path + "/scaling_max_freq";
-            if (enabled) {
-                if (cpu.saved != 0) {
-                    continue;
-                }
-                int minimum, maximum, hispeed;
-                if (!readNumber(maxPath, &maximum) || maximum <= 0 ||
-                    !readNumber(cpu.path + "/scaling_min_freq", &minimum) || minimum <= 0 ||
-                    minimum > maximum ||
-                    !readNumber(cpu.path + "/interactive/hispeed_freq", &hispeed) || hispeed <= 0) {
-                    continue;
-                }
-                // Keep the old governor-based cap without raising another owner's limit.
-                const int cap = std::clamp(hispeed, minimum, maximum);
-                if (cap < maximum && writeProperty(cpu.property, std::to_string(maximum) + ":" +
-                                                                     std::to_string(cap))) {
-                    if (writeNumber(maxPath, cap)) {
-                        cpu.saved = maximum;
-                        cpu.applied = cap;
-                        // cpufreq may round the request to an available frequency.
-                        int applied;
-                        if (readNumber(maxPath, &applied) && applied > 0 && applied != cap) {
-                            cpu.applied = applied;
-                            writeProperty(cpu.property,
-                                          std::to_string(maximum) + ":" + std::to_string(applied));
-                        }
-                    } else {
-                        writeProperty(cpu.property, "");
-                    }
-                }
-            } else if (cpu.saved != 0) {
-                int current;
-                if (!readNumber(maxPath, &current)) {
-                    continue;
-                }
-                // A thermal or userspace policy may have replaced our request.
-                if ((current != cpu.applied || writeNumber(maxPath, cpu.saved)) &&
-                    writeProperty(cpu.property, "")) {
-                    cpu.saved = 0;
-                }
+
+        writeProperty(kLowPowerProp, enabled ? "1" : "0");
+
+        if (!enabled) {
+            clearCpuLimits();
+            return;
+        }
+
+        if (mCpuLimits[0].get() >= 0 && mCpuLimits[1].get() >= 0) {
+            return;
+        }
+
+        for (size_t i = 0; i < mCpuLimits.size(); ++i) {
+            auto& fd = mCpuLimits[i];
+            fd.reset(open(kCpuMaxQosPaths[i], O_WRONLY | O_CLOEXEC));
+
+            if (fd.get() < 0 ||
+                !::android::base::WriteFully(
+                    fd.get(), &kLowPowerMaxFreq, sizeof(kLowPowerMaxFreq))) {
+                PLOG(ERROR) << "Failed to set CPU QoS limit: " << kCpuMaxQosPaths[i];
+                clearCpuLimits();
+                return;
             }
         }
     }
 
   private:
+    void clearCpuLimits() {
+        for (auto& fd : mCpuLimits) {
+            fd.reset();
+        }
+    }
+
     void run() {
         std::unique_lock lock(mLock);
         unsigned int generation = 0;
@@ -219,10 +203,7 @@ class PowerMode {
         {"/sys/class/sec/tsp/input/enabled", "vendor.powerhal.touchscreen.disabled"},
         {"/sys/class/sec/sec_touchkey/input/enabled", "vendor.powerhal.touchkey.disabled"},
     }};
-    std::array<CpuLimit, 2> mCpuLimits{{
-        {"/sys/devices/system/cpu/cpu0/cpufreq", "vendor.powerhal.cpu0.limits"},
-        {"/sys/devices/system/cpu/cpu4/cpufreq", "vendor.powerhal.cpu4.limits"},
-    }};
+    std::array<::android::base::unique_fd, 2> mCpuLimits;
     std::thread mWorker;
 };
 

@@ -9,3 +9,7 @@ allow hal_power_default sysfs_brightness:file { getattr open read };
 
 # Tell the thermal HAL whether the device is interactive.
 set_prop(hal_power_default, vendor_thermal_state_prop)
+
+# Apply independent CPU frequency QoS requests.
+allow hal_power_default pm_qos_device:chr_file { getattr open write };
+set_prop(hal_power_default, vendor_universal7880_power_prop)
