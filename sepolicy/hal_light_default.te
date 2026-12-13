@@ -3,3 +3,6 @@ allow hal_light_default sysfs_brightness:file { open read write getattr };
 
 # Read the panel's maximum brightness for scaling.
 allow hal_light_default sysfs_max_brightness:file { getattr open read };
+
+# Read the hardware button backlight preference.
+get_prop(hal_light_default, vendor_lights_buttons_prop)

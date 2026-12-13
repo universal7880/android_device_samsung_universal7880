@@ -22,3 +22,6 @@ vendor_restricted_prop(vendor_camera_result_fmq_prop)
 
 # Battery Saver state retained across Power HAL restarts.
 vendor_internal_prop(vendor_universal7880_power_prop)
+
+# Optional hardware button backlight control.
+vendor_internal_prop(vendor_lights_buttons_prop)

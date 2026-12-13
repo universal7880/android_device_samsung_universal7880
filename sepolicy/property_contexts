@@ -32,3 +32,6 @@ ro.vendor.camera.res.fmq.size u:object_r:vendor_camera_result_fmq_prop:s0 exact 
 
 # Battery Saver state.
 vendor.universal7880.low_power u:object_r:vendor_universal7880_power_prop:s0 exact bool
+
+# Hardware button backlight control.
+persist.vendor.lights.buttons.disabled u:object_r:vendor_lights_buttons_prop:s0 exact bool
