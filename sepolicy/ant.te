@@ -4,5 +4,6 @@ add_hwservice(hal_bluetooth_default, hal_dsi_ant_hwservice)
 
 # The source-built AntHalService runs under the platform system UID.
 allow system_app hal_dsi_ant_hwservice:hwservice_manager find;
+allow system_server hal_dsi_ant_hwservice:hwservice_manager find;
 binder_call(system_app, hal_bluetooth_default)
 binder_call(hal_bluetooth_default, system_app)
