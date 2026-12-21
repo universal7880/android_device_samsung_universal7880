@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import re
+from pathlib import Path
 
 def FullOTA_Assertions(info):
   AddBootloaderAssertion(info, info.input_zip)
@@ -20,6 +21,25 @@ def FullOTA_Assertions(info):
       'assert((getprop("ro.boot.dynamic_partitions_retrofit") == "true" && '
       'getprop("ro.boot.super_partition") == "SYSTEM") || '
       'abort("Install a recovery with retrofit dynamic partition support first."));')
+
+
+def FullOTA_InstallBegin(info):
+  # A stock SYSTEM partition has no logical mapping before the full OTA
+  # initializes retrofit metadata. Guard the packaged addon.d helper before
+  # it resolves an empty device path and tries to unmount matching mounts.
+  backuptool = Path(info.input_tmp) / "INSTALL/bin/backuptool.sh"
+  if not backuptool.is_file():
+    return
+  script = backuptool.read_text()
+  guard = """
+if [ ! -b "$2" ]; then
+    echo "Skipping addon.d $1: System block device is unavailable."
+    exit 0
+fi
+"""
+  if guard not in script:
+    shebang, newline, body = script.partition("\n")
+    backuptool.write_text(shebang + newline + guard + body)
 
 
 def IncrementalOTA_Assertions(info):
