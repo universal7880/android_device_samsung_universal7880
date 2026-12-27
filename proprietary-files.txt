@@ -45,28 +45,6 @@ vendor/etc/gnss/ca.pem
 -vendor/lib64/egl/libGLES_mali.so;DISABLE_DEPS
 
 # Mobicore
-app/mcRegistry/00060308060501020000000000000000.tlbin:vendor/app/mcRegistry/00060308060501020000000000000000.tlbin
-vendor/app/mcRegistry/07010000000000000000000000000000.tlbin
-vendor/app/mcRegistry/07060000000000000000000000000000.tlbin
-vendor/app/mcRegistry/08130000000000000000000000000000.tlbin
-vendor/app/mcRegistry/ffffffff00000000000000000000000a.tlbin
-vendor/app/mcRegistry/ffffffff00000000000000000000000b.tlbin
-vendor/app/mcRegistry/ffffffff00000000000000000000000f.tlbin
-vendor/app/mcRegistry/ffffffff00000000000000000000002e.tlbin
-vendor/app/mcRegistry/ffffffff00000000000000000000002f.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000005.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000013.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000017.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000028.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000030.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000038.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000041.tlbin
-vendor/app/mcRegistry/ffffffff000000000000000000000045.tlbin
-vendor/app/mcRegistry/FFFFFFFF000000000000000000000001.drbin
-vendor/app/mcRegistry/ffffffffd0000000000000000000000a.tlbin
-vendor/app/mcRegistry/ffffffffd0000000000000000000000e.tlbin
-vendor/app/mcRegistry/ffffffffd00000000000000000000014.tlbin
-vendor/app/mcRegistry/ffffffffd00000000000000000000016.tlbin
 -vendor/lib/libMcClient.so;DISABLE_DEPS
 -vendor/lib64/libMcClient.so;DISABLE_DEPS
 -vendor/lib/libMcRegistry.so;DISABLE_DEPS
@@ -104,6 +82,30 @@ vendor/app/mcRegistry/ffffffffd00000000000000000000016.tlbin
 -vendor/lib64/vendor.samsung.hardware.radio.channel@2.0.so;DISABLE_DEPS|44d2173ab0187ec3460dd54135e2b406bc93b098
 
 ## Firmware and hardware data
+
+# MobiCore trustlets
+app/mcRegistry/00060308060501020000000000000000.tlbin:vendor/app/mcRegistry/00060308060501020000000000000000.tlbin
+vendor/app/mcRegistry/07010000000000000000000000000000.tlbin
+vendor/app/mcRegistry/07060000000000000000000000000000.tlbin
+vendor/app/mcRegistry/08130000000000000000000000000000.tlbin
+vendor/app/mcRegistry/ffffffff00000000000000000000000a.tlbin
+vendor/app/mcRegistry/ffffffff00000000000000000000000b.tlbin
+vendor/app/mcRegistry/ffffffff00000000000000000000000f.tlbin
+vendor/app/mcRegistry/ffffffff00000000000000000000002e.tlbin
+vendor/app/mcRegistry/ffffffff00000000000000000000002f.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000005.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000013.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000017.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000028.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000030.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000038.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000041.tlbin
+vendor/app/mcRegistry/ffffffff000000000000000000000045.tlbin
+vendor/app/mcRegistry/FFFFFFFF000000000000000000000001.drbin
+vendor/app/mcRegistry/ffffffffd0000000000000000000000a.tlbin
+vendor/app/mcRegistry/ffffffffd0000000000000000000000e.tlbin
+vendor/app/mcRegistry/ffffffffd00000000000000000000014.tlbin
+vendor/app/mcRegistry/ffffffffd00000000000000000000016.tlbin
 
 # Audio amplifier firmware and tuning
 vendor/etc/Tfa9896.cnt
