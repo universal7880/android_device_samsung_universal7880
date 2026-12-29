@@ -46,7 +46,7 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a53
 
-include hardware/samsung_slsi-linaro/config/BoardConfig7880.mk
+include hardware/samsung_slsi-linaro/config/BoardConfig78X0.mk
 
 # Extracted with libbootimg
 BOARD_CUSTOM_BOOTIMG := true
