@@ -143,7 +143,7 @@ class FmRadio : public BnFmRadio {
         stopAudio();
 
         ndk::ScopedFileDescriptor control(socket_local_client(
-                "universal7880_fm_audio", ANDROID_SOCKET_NAMESPACE_RESERVED,
+                "universal78X0_fm_audio", ANDROID_SOCKET_NAMESPACE_RESERVED,
                 SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK));
         int pipeFds[2];
         if (control.get() < 0 || pipe2(pipeFds, O_CLOEXEC) != 0) {

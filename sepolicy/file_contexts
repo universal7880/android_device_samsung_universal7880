@@ -33,7 +33,7 @@
 
 # FM tuner device and the FM audio socket.
 /dev/radio0                 u:object_r:fm_device:s0
-/dev/socket/universal7880_fm_audio    u:object_r:fm_audio_socket:s0
+/dev/socket/universal78X0_fm_audio    u:object_r:fm_audio_socket:s0
 
 # Second SIM RIL sockets.
 /dev/socket/rild2                           u:object_r:rild_socket:s0
