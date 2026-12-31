@@ -43,7 +43,8 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.model=Exynos 7880
 
 # Display density
-PRODUCT_VENDOR_PROPERTIES += ro.sf.lcd_density=420
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/ramdisk/init.universal7880.display.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.universal7880.display.rc
 
 # Power profiles
 PRODUCT_PACKAGES += \

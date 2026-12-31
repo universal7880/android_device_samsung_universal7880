@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on early-init && property:ro.boot.vendor.universal7880.device=a7y17lte
+    setprop ro.sf.lcd_density 380
+
+on early-init && property:ro.boot.vendor.universal7880.device=a5y17lte
+    setprop ro.sf.lcd_density 420
+
+# Keep the previous default with kernels that do not report the model.
+on early-init && property:ro.boot.vendor.universal7880.device=
+    setprop ro.sf.lcd_density 420
