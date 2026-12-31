@@ -213,9 +213,6 @@ BOARD_HAS_NO_REAL_SDCARD := true
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB := //hardware/qcom/wlan/legacy:lib_driver_cmd_qcwcn
 endif
 
-# Seccomp filters
-BOARD_SECCOMP_POLICY += $(DEVICE_PATH)/seccomp
-
 # Power
 $(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(DEVICE_PATH):libperfmgr-ext-universal7880)
 
